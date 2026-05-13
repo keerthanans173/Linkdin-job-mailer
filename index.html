@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Job Mailer — Smart Job Application Tool</title>
+  <meta name="description" content="Search LinkedIn jobs from the last 24 hours and send personalized emails to recruiters using AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon">💼</div>
+        <div>
+          <div class="brand-title">LinkedIn Job Mailer</div>
+          <div class="brand-sub">AI-powered recruiter outreach</div>
+        </div>
+      </div>
+      <nav class="step-nav">
+        <button class="step-btn active" id="nav-1" onclick="goToScreen(1)">
+          <span class="step-num">1</span>
+          <span class="step-label">Login</span>
+        </button>
+        <div class="step-connector"></div>
+        <button class="step-btn" id="nav-2" onclick="goToScreen(2)">
+          <span class="step-num">2</span>
+          <span class="step-label">Search</span>
+        </button>
+        <div class="step-connector"></div>
+        <button class="step-btn" id="nav-3" onclick="goToScreen(3)">
+          <span class="step-num">3</span>
+          <span class="step-label">Details</span>
+        </button>
+        <div class="step-connector"></div>
+        <button class="step-btn" id="nav-4" onclick="goToScreen(4)">
+          <span class="step-num">4</span>
+          <span class="step-label">Send</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+      <!-- ===== SCREEN 1: LinkedIn Login ===== -->
+      <div class="screen active" id="screen-1">
+        <div class="screen-card">
+          <div class="screen-icon">🔐</div>
+          <h1 class="screen-title">Step 1: LinkedIn Login</h1>
+          <p class="screen-sub">Log in to LinkedIn manually — automation is blocked by LinkedIn's security.</p>
+
+          <div class="form-group">
+            <label class="form-label">Your LinkedIn Email</label>
+            <input type="email" class="form-input" id="linkedinEmail" placeholder="your@email.com" />
+          </div>
+
+          <div class="btn-stack">
+            <button class="btn btn-secondary" onclick="openLinkedIn()">
+              <span>🌐</span> Open LinkedIn Login
+            </button>
+            <button class="btn btn-primary" onclick="goToScreen(2)">
+              I'm Logged In → Continue <span>→</span>
+            </button>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">ℹ️</div>
+            <p>LinkedIn requires manual login for security. Open the login page, sign in, then return here to continue.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SCREEN 2: Job Search ===== -->
+      <div class="screen" id="screen-2">
+        <div class="screen-card">
+          <div class="screen-icon">🔍</div>
+          <h1 class="screen-title">Step 2: Search Jobs (Last 24 Hours)</h1>
+          <p class="screen-sub">Generate a LinkedIn job search URL filtered to the last 24 hours.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Keyword 1 <span class="required">*</span></label>
+              <input type="text" class="form-input" id="keyword1" placeholder="e.g. JAVA DEVELOPER" oninput="clearURL()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Keyword 2 <span class="required">*</span></label>
+              <input type="text" class="form-input" id="keyword2" placeholder="e.g. CONTRACT" oninput="clearURL()" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Keyword 3 <span class="optional">(optional)</span></label>
+              <input type="text" class="form-input" id="keyword3" placeholder="e.g. Remote" oninput="clearURL()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location <span class="optional">(optional)</span></label>
+              <input type="text" class="form-input" id="location" placeholder="e.g. Bangalore, India" oninput="clearURL()" />
+            </div>
+          </div>
+
+          <button class="btn btn-accent" onclick="generateSearchURL()">
+            <span>⚡</span> Generate Search URL
+          </button>
+
+          <div class="url-display" id="urlDisplay" style="display:none;">
+            <div class="url-label">Generated URL:</div>
+            <div class="url-text" id="urlText"></div>
+          </div>
+
+          <button class="btn btn-secondary" id="openLinkedInBtn" onclick="openSearchURL()" style="display:none;">
+            <span>🔗</span> Open on LinkedIn
+          </button>
+
+          <div class="tips-card">
+            <div class="tips-header">📋 How to Find Recruiter Emails</div>
+            <ol class="tips-list">
+              <li>Open each job post from search results</li>
+              <li>Click the recruiter's profile link</li>
+              <li>Check their <strong>Contact Info</strong> section for email</li>
+            </ol>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-ghost" onclick="goToScreen(1)">← Back</button>
+            <button class="btn btn-primary" onclick="goToScreen(3)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SCREEN 3: Recruiter & Candidate Info ===== -->
+      <div class="screen" id="screen-3">
+        <div class="screen-card">
+          <div class="screen-icon">📝</div>
+          <h1 class="screen-title">Step 3: Enter Details</h1>
+          <p class="screen-sub">Fill in the recruiter's info and your profile details.</p>
+
+          <div class="section-label">👤 Recruiter Info</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Recruiter Email <span class="required">*</span></label>
+              <input type="email" class="form-input" id="recruiterEmail" placeholder="recruiter@company.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Recruiter Name <span class="required">*</span></label>
+              <input type="text" class="form-input" id="recruiterName" placeholder="e.g. Sarah Johnson" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Job Title Applying For <span class="required">*</span></label>
+            <input type="text" class="form-input" id="jobTitle" placeholder="e.g. Java Developer (Contract)" />
+          </div>
+
+          <div class="divider"><span>Your Profile</span></div>
+
+          <div class="section-label">🙋 Your Info</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Full Name <span class="required">*</span></label>
+              <input type="text" class="form-input" id="candidateName" placeholder="Your Name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Phone Number</label>
+              <input type="tel" class="form-input" id="candidatePhone" placeholder="+91 9XXXXXXXXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your LinkedIn URL</label>
+              <input type="url" class="form-input" id="candidateLinkedIn" placeholder="https://linkedin.com/in/yourprofile" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Years of Experience</label>
+              <input type="text" class="form-input" id="candidateExp" placeholder="e.g. 3 years" />
+            </div>
+          </div>
+
+          <!-- Anthropic API Key -->
+          <div class="divider"><span>API Settings</span></div>
+          <div class="form-group">
+            <label class="form-label">🔑 Anthropic API Key <span class="required">*</span></label>
+            <input type="password" class="form-input" id="anthropicKey" placeholder="sk-ant-..." />
+            <div class="field-hint">Your key is used only in your browser and never stored on any server.</div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-ghost" onclick="goToScreen(2)">← Back</button>
+            <button class="btn btn-primary" onclick="proceedToSend()">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SCREEN 4: Compose & Send Email ===== -->
+      <div class="screen" id="screen-4">
+        <div class="screen-card">
+          <div class="screen-icon">✉️</div>
+          <h1 class="screen-title">Step 4: Compose &amp; Send Email</h1>
+          <p class="screen-sub">Generate a professional email with AI and send it via Gmail.</p>
+
+          <button class="btn btn-accent" id="generateBtn" onclick="generateEmail()">
+            <span id="generateSpinner" style="display:none;" class="spinner"></span>
+            <span id="generateIcon">✨</span> Generate Email with AI
+          </button>
+
+          <div class="form-group" style="margin-top:1.5rem;">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-input" id="emailSubject" placeholder="AI will generate this…" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Body</label>
+            <textarea class="form-textarea" id="emailBody" rows="10" placeholder="AI will generate this…"></textarea>
+          </div>
+
+          <div class="info-card attach-hint">
+            <div class="info-icon">📎</div>
+            <p>Attach your <strong>resume PDF</strong> manually in Gmail after sending via the link below.</p>
+          </div>
+
+          <button class="btn btn-primary send-btn" id="sendBtn" onclick="sendEmail()">
+            <span id="sendSpinner" style="display:none;" class="spinner"></span>
+            <span id="sendIcon">🚀</span> Send via Gmail
+          </button>
+
+          <div class="result-msg" id="resultMsg" style="display:none;"></div>
+
+          <div class="nav-buttons" style="margin-top:1rem;">
+            <button class="btn btn-ghost" onclick="goToScreen(3)">← Back</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
